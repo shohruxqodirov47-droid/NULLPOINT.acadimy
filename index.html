@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NULLPOINT — 0dan Senior Oq Hakkerga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0A0F1A;
+    --surface:#111826;
+    --surface-2:#161F30;
+    --line: rgba(232,163,61,0.14);
+    --line-strong: rgba(232,163,61,0.35);
+    --amber:#E8A33D;
+    --amber-dim: rgba(232,163,61,0.55);
+    --teal:#4FD1C5;
+    --danger:#E5555C;
+    --text:#E6E9EF;
+    --text-dim:#8993A6;
+    --text-faint:#5C6579;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.65;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--amber);color:var(--ink);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  .grid-bg{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 90%);
+    opacity:0.5;
+  }
+  .scan-glow{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background: radial-gradient(600px circle at var(--mx,50%) var(--my,20%), rgba(232,163,61,0.06), transparent 60%);
+  }
+
+  header{
+    position:sticky; top:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 5vw;
+    background:rgba(10,15,26,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .logo{
+    font-family:var(--mono); font-weight:700; font-size:1.05rem;
+    letter-spacing:0.5px; display:flex; align-items:center; gap:10px;
+  }
+  .logo .dot{width:8px;height:8px;border-radius:50%;background:var(--amber); box-shadow:0 0 10px var(--amber); animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
+  .nav-links{display:flex; gap:32px;}
+  .nav-links a{
+    font-family:var(--mono); font-size:0.82rem; color:var(--text-dim);
+    text-transform:uppercase; letter-spacing:1px; transition:color .2s;
+  }
+  .nav-links a:hover{color:var(--amber);}
+  @media (max-width:820px){ .nav-links{display:none;} }
+
+  .btn{
+    font-family:var(--mono); font-size:0.78rem; letter-spacing:0.5px;
+    padding:10px 18px; border:1px solid var(--line-strong);
+    color:var(--amber); text-transform:uppercase;
+    transition:all .25s; white-space:nowrap;
+  }
+  .btn:hover{background:var(--amber); color:var(--ink); box-shadow:0 0 24px rgba(232,163,61,0.35);}
+
+  section{position:relative; z-index:1; padding:110px 5vw;}
+  @media (max-width:820px){ section{padding:70px 6vw;} }
+
+  /* HERO */
+  .hero{ min-height:88vh; display:flex; flex-direction:column; justify-content:center; padding-top:60px; }
+  .eyebrow{
+    font-family:var(--mono); font-size:0.82rem; color:var(--teal);
+    letter-spacing:2px; text-transform:uppercase; margin-bottom:24px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:'//'; color:var(--text-faint);}
+  .cursor{display:inline-block; width:9px; height:1.1em; background:var(--amber); animation:blink 1s step-end infinite; vertical-align:middle;}
+  @keyframes blink{50%{opacity:0;}}
+
+  h1.hero-title{
+    font-family:var(--display); font-weight:700;
+    font-size:clamp(2.2rem, 5.6vw, 4.6rem);
+    line-height:1.08; letter-spacing:-0.02em;
+    max-width:1000px;
+  }
+  h1.hero-title .accent{color:var(--amber);}
+  h1.hero-title .strike{ color:var(--text-faint); }
+
+  .hero-sub{ margin-top:26px; max-width:640px; color:var(--text-dim); font-size:1.08rem; }
+  .hero-sub b{color:var(--text); font-weight:600;}
+  .hero-cta{display:flex; gap:16px; margin-top:40px; flex-wrap:wrap;}
+  .btn-primary{
+    font-family:var(--mono); background:var(--amber); color:var(--ink);
+    padding:15px 28px; font-size:0.85rem; letter-spacing:0.5px; font-weight:700;
+    text-transform:uppercase; transition:all .25s; border:1px solid var(--amber);
+  }
+  .btn-primary:hover{ background:transparent; color:var(--amber); box-shadow:0 0 30px rgba(232,163,61,0.25); }
+  .btn-secondary{
+    font-family:var(--mono); padding:15px 28px; font-size:0.85rem;
+    border:1px solid var(--line-strong); color:var(--text); text-transform:uppercase;
+    transition:all .25s; letter-spacing:0.5px;
+  }
+  .btn-secondary:hover{border-color:var(--teal); color:var(--teal);}
+
+  .hero-note{
+    margin-top:56px; padding:18px 22px; border:1px solid var(--line-strong);
+    background:var(--surface); max-width:640px; font-size:0.92rem; color:var(--text-dim);
+    border-left:3px solid var(--amber);
+  }
+  .hero-note b{color:var(--text);}
+
+  /* SECTION HEADS */
+  .sec-head{margin-bottom:50px; max-width:720px;}
+  .sec-tag{
+    font-family:var(--mono); color:var(--amber); font-size:0.78rem;
+    letter-spacing:2px; text-transform:uppercase; margin-bottom:14px;
+  }
+  .sec-title{
+    font-family:var(--display); font-weight:600; font-size:clamp(1.7rem,3.2vw,2.4rem);
+    letter-spacing:-0.01em;
+  }
+  .sec-desc{color:var(--text-dim); margin-top:16px; font-size:1rem; max-width:640px;}
+
+  /* ROADMAP — accordion levels */
+  .level{
+    border:1px solid var(--line); border-top:none;
+    background:var(--surface);
+  }
+  .level:first-child{border-top:1px solid var(--line);}
+  .level summary{
+    list-style:none; cursor:pointer;
+    display:grid; grid-template-columns:90px 1fr 24px; gap:24px; align-items:center;
+    padding:28px 28px;
+    transition:background .2s;
+  }
+  .level summary::-webkit-details-marker{display:none;}
+  .level summary:hover{background:var(--surface-2);}
+  .level-num{
+    font-family:var(--display); font-size:2.2rem; font-weight:700; color:var(--text-faint);
+    line-height:1; transition:color .3s;
+  }
+  .level[open] .level-num, .level summary:hover .level-num{color:var(--amber);}
+  .level-title-wrap h3{ font-family:var(--display); font-size:1.2rem; font-weight:600; margin-bottom:4px;}
+  .level-role{
+    font-family:var(--mono); font-size:0.74rem; color:var(--teal); letter-spacing:1px;
+    text-transform:uppercase;
+  }
+  .chevron{
+    font-family:var(--mono); color:var(--text-faint); font-size:1.2rem; transition:transform .25s;
+  }
+  .level[open] .chevron{transform:rotate(45deg); color:var(--amber);}
+
+  .level-content{ padding:0 28px 34px 28px; border-top:1px solid var(--line); }
+  .level-content-inner{ padding-top:26px; display:grid; grid-template-columns:1.1fr 1fr; gap:36px; }
+  @media (max-width:800px){ .level-content-inner{grid-template-columns:1fr;} }
+
+  .explain-block h4, .practice-block h4{
+    font-family:var(--mono); font-size:0.75rem; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--amber); margin-bottom:12px;
+  }
+  .explain-block p{color:var(--text-dim); font-size:0.94rem; margin-bottom:12px;}
+  .explain-block p b{color:var(--text);}
+
+  .practice-block{
+    background:var(--ink); border:1px solid var(--line-strong); padding:20px 22px;
+  }
+  .practice-block ol{ padding-left:20px; color:var(--text-dim); font-size:0.92rem; }
+  .practice-block li{margin-bottom:10px;}
+  .practice-block li::marker{color:var(--amber); font-family:var(--mono);}
+  .practice-block code{
+    font-family:var(--mono); background:var(--surface-2); color:var(--teal);
+    padding:2px 6px; border-radius:3px; font-size:0.85em;
+  }
+
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;}
+  .tag{
+    font-family:var(--mono); font-size:0.72rem; padding:5px 11px;
+    border:1px solid var(--line-strong); color:var(--text-dim); border-radius:2px;
+  }
+
+  /* MODULES */
+  .modules-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  .module-card{ background:var(--surface); padding:30px 26px; }
+  .module-index{font-family:var(--mono); font-size:0.75rem; color:var(--text-faint); margin-bottom:14px;}
+  .module-card h4{font-family:var(--display); font-size:1.1rem; font-weight:600; margin-bottom:10px;}
+  .module-card p{color:var(--text-dim); font-size:0.9rem; margin-bottom:14px;}
+  .module-task{
+    font-family:var(--mono); font-size:0.78rem; color:var(--teal);
+    border-top:1px dashed var(--line-strong); padding-top:12px;
+  }
+  .module-task b{color:var(--amber);}
+
+  /* LAB */
+  .lab-section{ display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start; }
+  @media (max-width:900px){ .lab-section{grid-template-columns:1fr;} }
+  .terminal{
+    background:#080C14; border:1px solid var(--line-strong); border-radius:6px; overflow:hidden;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.6);
+  }
+  .terminal-head{ display:flex; align-items:center; gap:8px; padding:12px 16px; background:var(--surface); border-bottom:1px solid var(--line); }
+  .terminal-head span{width:10px;height:10px;border-radius:50%;background:var(--text-faint); opacity:0.5;}
+  .terminal-head .path{font-family:var(--mono); font-size:0.75rem; color:var(--text-faint); margin-left:12px;}
+  .terminal-body{padding:24px; font-family:var(--mono); font-size:0.85rem; min-height:260px;}
+  .terminal-body .line{margin-bottom:10px;}
+  .terminal-body .prompt{color:var(--teal);}
+  .terminal-body .out{color:var(--text-dim);}
+  .terminal-body .ok{color:var(--amber);}
+  .terminal-body .warn{color:var(--danger);}
+
+  .lab-list{margin-top:24px; display:flex; flex-direction:column; gap:20px;}
+  .lab-item{display:flex; gap:16px; align-items:flex-start;}
+  .lab-item .ico{
+    font-family:var(--mono); color:var(--amber); font-size:0.8rem;
+    border:1px solid var(--line-strong); width:32px; height:32px; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; border-radius:2px;
+  }
+  .lab-item h5{font-family:var(--display); font-size:1rem; font-weight:600; margin-bottom:4px;}
+  .lab-item p{color:var(--text-dim); font-size:0.88rem;}
+
+  .cert-strip{ display:flex; gap:1px; background:var(--line); border:1px solid var(--line); flex-wrap:wrap; }
+  .cert-item{ background:var(--surface); flex:1 1 210px; padding:24px 22px; }
+  .cert-item .cert-name{font-family:var(--mono); font-weight:700; color:var(--amber); font-size:0.95rem;}
+  .cert-item .cert-desc{color:var(--text-dim); font-size:0.82rem; margin-top:6px;}
+
+  .cta-section{ text-align:center; padding:130px 5vw; border-top:1px solid var(--line); }
+  .cta-title{ font-family:var(--display); font-size:clamp(1.8rem,4.4vw,3rem); font-weight:700; max-width:760px; margin:0 auto 22px; letter-spacing:-0.02em; }
+  .cta-title .accent{color:var(--amber);}
+  .cta-desc{color:var(--text-dim); max-width:520px; margin:0 auto 36px;}
+
+  footer{
+    padding:36px 5vw; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+  }
+  footer p{font-family:var(--mono); color:var(--text-faint); font-size:0.78rem;}
+
+  .reveal{opacity:0; transform:translateY(20px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  a:focus-visible, button:focus-visible, summary:focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<div class="scan-glow" id="scanGlow"></div>
+
+<header>
+  <div class="logo"><span class="dot"></span>NULLPOINT<span style="color:var(--text-faint);font-weight:400;">.acdmy</span></div>
+  <nav class="nav-links">
+    <a href="#roadmap">Yo'l xaritasi</a>
+    <a href="#modules">Modullar</a>
+    <a href="#lab">Laboratoriya</a>
+    <a href="#certs">Sertifikatlar</a>
+  </nav>
+  <a href="#roadmap" class="btn">Boshlash →</a>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">KIBERXAVFSIZLIKNI SODDA TILDA O'RGANING<span class="cursor"></span></div>
+  <h1 class="hero-title">
+    <span class="strike">Hech narsa bilmasangiz</span> ham<br>
+    <span class="accent">Senior Oq Hakker</span> bo'lishingiz mumkin
+  </h1>
+  <p class="hero-sub">
+    Bu sayt murakkab atamalar bilan qo'rqitmaydi. Har bir mavzu <b>oddiy, tushunarli tilda</b> tushuntiriladi
+    va darhol <b>qo'lda bajarsa bo'ladigan amaliy mashq</b> beriladi. Faqat o'qib qo'ymaysiz — qilib ko'rasiz.
+  </p>
+  <div class="hero-cta">
+    <a href="#roadmap" class="btn-primary">Yo'l xaritasini ko'rish</a>
+    <a href="#lab" class="btn-secondary">Amaliy namunani ko'rish</a>
+  </div>
+  <div class="hero-note">
+    <b>Qanday ishlaydi:</b> Quyida 5 ta daraja bor (0 dan 4 gacha). Har birining ustiga bosing — u sizga
+    nima ekanini oddiy so'zlar bilan tushuntiradi, so'ng "Amaliy mashq" qismida darhol bajarishingiz mumkin
+    bo'lgan real topshiriq beradi.
+  </div>
+</section>
+
+<section id="roadmap" class="roadmap">
+  <div class="sec-head reveal">
+    <div class="sec-tag">// Yo'l xaritasi</div>
+    <h2 class="sec-title">5 ta bosqich — har biri avvalgisiga tayanadi</h2>
+    <p class="sec-desc">Bosqichni bosing — ochiladi. Ichida: <b>bu nima</b>, <b>nega kerak</b> va
+    <b>hozir bajarsa bo'ladigan mashq</b>.</p>
+  </div>
+
+  <details class="level reveal" open>
+    <summary>
+      <div class="level-num">L0</div>
+      <div class="level-title-wrap"><h3>Poydevor</h3><span class="level-role">Kompyuter va tarmoq qanday ishlaydi</span></div>
+      <div class="chevron">+</div>
+    </summary>
+    <div class="level-content">
+      <div class="level-content-inner">
+        <div class="explain-block">
+          <h4>Bu nima?</h4>
+          <p>Uy qurishdan oldin poydevor quriladi — aks holda devor qulaydi. Xavfsizlikda ham xuddi shunday:
+          avval <b>kompyuterlar bir-biri bilan qanday gaplashishini</b> tushunmasangiz, hech qanday hujum yoki
+          himoyani anglay olmaysiz.</p>
+          <p><b>IP manzil</b> — bu har bir qurilmaning "uy manzili" kabi narsa, internetda bir-birini topish uchun kerak.</p>
+          <p><b>Port</b> — bir uyda bir nechta eshik bo'lgani kabi, bitta kompyuterda ham turli xizmatlar uchun
+          alohida "eshiklar" (masalan, veb-sayt uchun 80-port, email uchun 25-port) bo'ladi.</p>
+          <p><b>Linux</b> — xavfsizlik mutaxassislarining asosiy ish muhiti, chunki u bepul, moslashuvchan va
+          barcha vositalar shu tizimda ishlaydi.</p>
+        </div>
+        <div class="practice-block">
+          <h4>Amaliy mashq</h4>
+          <ol>
+            <li>Kompyuteringizda terminal (Linux/Mac) yoki Buyruqlar satri (Windows) oching.</li>
+            <li><code>ipconfig</code> (Windows) yoki <code>ifconfig</code> / <code>ip a</code> (Linux) buyrug'ini yozing.</li>
+            <li>Chiqqan natijadan o'z IP manzilingizni toping — u odatda <code>192.168.x.x</code> ko'rinishida bo'ladi.</li>
+            <li>Endi <code>ping google.com</code> deb yozing — bu sizning kompyuteringiz Google serveri bilan
+            "gaplasha olishini" tekshiradi.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">TCP/IP asoslari</span>
+        <span class="tag">Linux buyruqlari</span>
+        <span class="tag">Python asoslari</span>
+      </div>
+    </div>
+  </details>
+
+  <details class="level reveal">
+    <summary>
+      <div class="level-num">L1</div>
+      <div class="level-title-wrap"><h3>Junior himoyachi</h3><span class="level-role">Tizimni qanday himoya qilish kerak</span></div>
+      <div class="chevron">+</div>
+    </summary>
+    <div class="level-content">
+      <div class="level-content-inner">
+        <div class="explain-block">
+          <h4>Bu nima?</h4>
+          <p>Hujum qilishdan oldin <b>himoya qilishni</b> o'rganish kerak — chunki zaiflikni topish uchun
+          avval "to'g'ri" tizim qanday ko'rinishini bilishingiz shart.</p>
+          <p><b>OWASP Top 10</b> — veb-saytlarda eng ko'p uchraydigan 10 ta xavfsizlik xatosi ro'yxati.
+          Masalan, foydalanuvchi kiritgan ma'lumotni tekshirmasdan qabul qilish — shu orqali hujumchi
+          tizimga zararli buyruq yuborishi mumkin.</p>
+          <p><b>Firewall</b> — kompyuteringizga faqat ruxsat etilgan "eshiklar" orqali kirish imkonini beruvchi
+          himoya devori, xuddi uy qorovuli kabi.</p>
+        </div>
+        <div class="practice-block">
+          <h4>Amaliy mashq</h4>
+          <ol>
+            <li>O'z kompyuteringizda firewall sozlamalarini oching (Windows Defender Firewall yoki <code>ufw</code>).</li>
+            <li>Faqat 80 va 443 portlariga (veb-sayt uchun) ruxsat berib, qolganlarini yoping:
+            <code>sudo ufw allow 80,443/tcp</code></li>
+            <li>Bepul "log" faylini (masalan, <code>/var/log/auth.log</code>) oching va kimdir tizimga kirishga
+            urinib ko'rganini top — bu real monitoring qanday ishlashini his qildiradi.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">OWASP Top 10</span>
+        <span class="tag">Firewall</span>
+        <span class="tag">Log tahlili</span>
+      </div>
+    </div>
+  </details>
+
+  <details class="level reveal">
+    <summary>
+      <div class="level-num">L2</div>
+      <div class="level-title-wrap"><h3>Penetratsion testchi</h3><span class="level-role">Ruxsat bilan tizimga "hujum" qilish</span></div>
+      <div class="chevron">+</div>
+    </summary>
+    <div class="level-content">
+      <div class="level-content-inner">
+        <div class="explain-block">
+          <h4>Bu nima?</h4>
+          <p><b>Penetratsion test</b> (pentest) — kompaniya sizga ruxsat berib, "tizimimizni buzib ko'r,
+          zaif joylarini top" deb so'raganida qilinadigan qonuniy tekshiruv.</p>
+          <p><b>Nmap</b> — tarmoqdagi qurilmalarni va ularning ochiq portlarini "skanerlab" topib beruvchi vosita.
+          Xuddi barcha eshiklarni bir-bir taqillatib, qaysi biri ochiqligini tekshirish kabi.</p>
+          <p><b>Burp Suite</b> — veb-sayt bilan brauzer o'rtasidagi ma'lumot almashinuvini "ushlab", uni
+          o'zgartirib qayta yuborish imkonini beruvchi vosita.</p>
+        </div>
+        <div class="practice-block">
+          <h4>Amaliy mashq</h4>
+          <ol>
+            <li><b>TryHackMe</b> yoki <b>HackTheBox</b> saytida bepul akkaunt oching (bular qonuniy mashq
+            muhitlari).</li>
+            <li>"DVWA" (Damn Vulnerable Web Application) nomli maxsus zaif saytni yuklab, mahalliy kompyuteringizda ishga tushiring.</li>
+            <li>Terminalda <code>nmap -sV localhost</code> yozib, qaysi xizmatlar ishlab turganini ko'ring.</li>
+            <li>DVWA saytida login formasiga <code>' OR '1'='1</code> kiritib, SQL Injection qanday
+            ishlashini o'z ko'zingiz bilan ko'ring.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">Nmap</span>
+        <span class="tag">Burp Suite</span>
+        <span class="tag">Metasploit</span>
+      </div>
+    </div>
+  </details>
+
+  <details class="level reveal">
+    <summary>
+      <div class="level-num">L3</div>
+      <div class="level-title-wrap"><h3>Ekspluatatsiya muhandisi</h3><span class="level-role">Dasturning ichiga kirib borish</span></div>
+      <div class="chevron">+</div>
+    </summary>
+    <div class="level-content">
+      <div class="level-content-inner">
+        <div class="explain-block">
+          <h4>Bu nima?</h4>
+          <p>Bu bosqichda tayyor vositalar yetarli emas — dasturning <b>ichki tuzilishini</b> tushunib,
+          undagi zaiflikdan qanday foydalanishni o'zingiz aniqlaysiz.</p>
+          <p><b>Teskari muhandislik (reverse engineering)</b> — tayyor dasturni "orqadan oldinga" tahlil qilib,
+          uning nima qilishini kod ko'rmasdan tushunish. Xuddi tayyor pirojnoye retseptini ta'midan taxmin qilishga o'xshaydi.</p>
+          <p><b>Malware tahlili</b> — zararli dasturni xavfsiz (izolyatsiyalangan) muhitda ishga tushirib,
+          u nima qilishini kuzatish.</p>
+        </div>
+        <div class="practice-block">
+          <h4>Amaliy mashq</h4>
+          <ol>
+            <li>"crackme" nomli oddiy mashq dasturlarini yuklab oling (bular ataylab yechish uchun yaratilgan, zararsiz).</li>
+            <li>Bepul <code>Ghidra</code> yoki <code>x64dbg</code> dasturini o'rnating.</li>
+            <li>Crackme faylini shu dasturda oching va uning parolni qanday tekshirishini bosqichma-bosqich kuzating.</li>
+            <li>To'g'ri parolni kod ichidan topib, dasturni "ochishga" harakat qiling.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">Reverse engineering</span>
+        <span class="tag">Ghidra / x64dbg</span>
+        <span class="tag">Malware tahlili</span>
+      </div>
+    </div>
+  </details>
+
+  <details class="level reveal">
+    <summary>
+      <div class="level-num">L4</div>
+      <div class="level-title-wrap"><h3>Senior / Oq hakker</h3><span class="level-role">Butun hujumni rejalashtirish va boshqarish</span></div>
+      <div class="chevron">+</div>
+    </summary>
+    <div class="level-content">
+      <div class="level-content-inner">
+        <div class="explain-block">
+          <h4>Bu nima?</h4>
+          <p>Endi siz alohida vositalarni emas, <b>butun hujum rejasini</b> tuzasiz — qayerdan boshlash,
+          qanday sezilmasdan harakatlanish, qanday natijani hisobot qilish.</p>
+          <p><b>Red Team</b> — haqiqiy hujumchi kabi harakat qiluvchi jamoa, kompaniyaning butun himoyasini
+          (odamlar, tizimlar, jarayonlar) real vaziyatda sinaydi.</p>
+          <p><b>Zero-day</b> — hali hech kim bilmagan, hali tuzatilmagan zaiflik. Buni topish chuqur bilim va
+          tajriba talab qiladi — shuning uchun bu eng yuqori daraja hisoblanadi.</p>
+        </div>
+        <div class="practice-block">
+          <h4>Amaliy mashq</h4>
+          <ol>
+            <li>O'zingiz uchun kichik "Red Team ssenariysi" yozing: masalan, "wifi-fishing.lab" nomli
+            o'zingizga tegishli test muhitiga qarshi 3 bosqichli reja tuzing (razvedka → kirish → maqsadga yetish).</li>
+            <li>HackTheBox'dagi "Pro Labs" bo'limida to'liq korporativ tarmoqni simulyatsiya qiluvchi
+            mashqni bajarib ko'ring.</li>
+            <li>Topilgan har bir zaiflik uchun qisqa hisobot yozishni mashq qiling — bu real ishda eng
+            ko'p vaqt oladigan qism.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">Red Team</span>
+        <span class="tag">Zero-day tadqiqot</span>
+        <span class="tag">Hisobot yozish</span>
+      </div>
+    </div>
+  </details>
+</section>
+
+<section id="modules">
+  <div class="sec-head reveal">
+    <div class="sec-tag">// Mavzular bo'yicha</div>
+    <h2 class="sec-title">Har bir mavzu — sodda tushuntirish + darhol mashq</h2>
+    <p class="sec-desc">Darajalardan tashqari, xohlagan mavzuni alohida ham o'rganishingiz mumkin.</p>
+  </div>
+  <div class="modules-grid reveal">
+    <div class="module-card">
+      <div class="module-index">MOD / NET-01</div>
+      <h4>Tarmoq xavfsizligi</h4>
+      <p>Ma'lumot bir kompyuterdan ikkinchisiga qanday yetib borishini va yo'lda uni kim "ushlab qolishi"
+      mumkinligini o'rganasiz.</p>
+      <div class="module-task"><b>Mashq:</b> Wireshark dasturini o'rnatib, o'z tarmog'ingizdagi paketlarni 5 daqiqa kuzating.</div>
+    </div>
+    <div class="module-card">
+      <div class="module-index">MOD / WEB-02</div>
+      <h4>Veb-ilovalar xavfsizligi</h4>
+      <p>Saytlarga eng ko'p ishlatiladigan hujum turlari — SQL Injection va XSS — qanday ishlashini
+      oddiy misollar orqali tushunasiz.</p>
+      <div class="module-task"><b>Mashq:</b> DVWA saytida XSS bo'limini oching va <code>&lt;script&gt;alert(1)&lt;/script&gt;</code> ni kommentariya maydoniga kiriting.</div>
+    </div>
+    <div class="module-card">
+      <div class="module-index">MOD / SYS-03</div>
+      <h4>Tizim xavfsizligi</h4>
+      <p>Oddiy foydalanuvchi huquqidan "administrator" huquqiga qanday o'tib olish mumkinligini (albatta
+      faqat ruxsat etilgan mashq muhitida) o'rganasiz.</p>
+      <div class="module-task"><b>Mashq:</b> TryHackMe'dagi "Linux PrivEsc" mashqini bajaring.</div>
+    </div>
+    <div class="module-card">
+      <div class="module-index">MOD / CRY-04</div>
+      <h4>Amaliy kriptografiya</h4>
+      <p>Ma'lumotni shifrlash nima ekanini va zaif shifrlashni qanday "sindirish" mumkinligini oddiy
+      misolda ko'rasiz.</p>
+      <div class="module-task"><b>Mashq:</b> "Caesar shifr" bilan yozilgan xabarni qo'lda yechib ko'ring (harflarni siljitish).</div>
+    </div>
+    <div class="module-card">
+      <div class="module-index">MOD / REV-05</div>
+      <h4>Teskari muhandislik</h4>
+      <p>Tayyor dastur qanday ishlashini kodini ko'rmasdan tushunish san'ati.</p>
+      <div class="module-task"><b>Mashq:</b> Oddiy crackme.exe faylini Ghidra'da oching va "asosiy funksiya"ni toping.</div>
+    </div>
+    <div class="module-card">
+      <div class="module-index">MOD / SOC-06</div>
+      <h4>Ijtimoiy muhandislik</h4>
+      <p>Hujumchilar texnikadan emas, ko'pincha odamning ishonchidan foydalanadi. Buni tanib olishni o'rganasiz.</p>
+      <div class="module-task"><b>Mashq:</b> Real phishing xatlarining 3 ta belgisini (shoshiltiruvchi til, soxta havola, imlo xatolari) topib chiqing.</div>
+    </div>
+  </div>
+</section>
+
+<section id="lab" class="lab-section">
+  <div class="lab-copy reveal">
+    <div class="sec-tag">// Amaliyot qanday ko'rinadi</div>
+    <h2 class="sec-title">Har bir mashqda haqiqiy terminal ishlatiladi</h2>
+    <p class="sec-desc">Quyida — L2 darajasidagi (Penetratsion testchi) haqiqiy mashqning qisqacha ko'rinishi:
+    avval tarmoq skanerlanadi, so'ng topilgan zaiflikdan foydalaniladi.</p>
+    <div class="lab-list">
+      <div class="lab-item">
+        <div class="ico">01</div>
+        <div><h5>Skanerlash</h5><p><code>nmap</code> yordamida qaysi xizmatlar ishlayotgani aniqlanadi.</p></div>
+      </div>
+      <div class="lab-item">
+        <div class="ico">02</div>
+        <div><h5>Zaiflikni topish</h5><p><code>sqlmap</code> orqali sayt SQL Injection'ga qarshi himoyasiz ekani aniqlanadi.</p></div>
+      </div>
+      <div class="lab-item">
+        <div class="ico">03</div>
+        <div><h5>Natijani tasdiqlash</h5><p>Maxsus test muhitida "flag" (topshiriq belgisi) topib, vazifa yakunlanganini isbotlaysiz.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="terminal reveal">
+    <div class="terminal-head">
+      <span style="background:var(--danger);"></span><span style="background:var(--amber);"></span><span style="background:var(--teal);"></span>
+      <div class="path">root@nullpoint-lab:~</div>
+    </div>
+    <div class="terminal-body" id="termBody"></div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="sec-head reveal">
+    <div class="sec-tag">// Keyingi qadam</div>
+    <h2 class="sec-title">Sertifikatlar — bilimingizni tasdiqlash</h2>
+    <p class="sec-desc">L4 darajasiga yetganingizda, quyidagi xalqaro tan olingan sertifikatlarga
+    tayyorgarlik ko'rishingiz mumkin. Ular ish beruvchilar uchun "siz haqiqatan ham bilasiz" degan isbot.</p>
+  </div>
+  <div class="cert-strip reveal">
+    <div class="cert-item"><div class="cert-name">eJPT</div><div class="cert-desc">Eng oddiy, kirish darajasidagi amaliy sertifikat — shu yerdan boshlang.</div></div>
+    <div class="cert-item"><div class="cert-name">OSCP</div><div class="cert-desc">24 soatlik amaliy sinov — haqiqiy tizimni "buzishingiz" kerak bo'ladi.</div></div>
+    <div class="cert-item"><div class="cert-name">CEH</div><div class="cert-desc">Nazariy bilimni tasdiqlaydi, ko'plab kompaniyalar talab qiladi.</div></div>
+    <div class="cert-item"><div class="cert-name">OSCE³</div><div class="cert-desc">Eng yuqori daraja — ekspert Red Team mutaxassislari uchun.</div></div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2 class="cta-title">Bilim yo'q — muammo emas.<br>Faqat <span class="accent">L0</span> dan boshlang.</h2>
+  <p class="cta-desc">Yuqoridagi birinchi bosqichni oching va bugunoq birinchi amaliy mashqni bajaring. Pul kerak emas — faqat vaqt va qiziqish.</p>
+  <a href="#roadmap" class="btn-primary" style="padding:18px 36px;">L0 dan boshlash →</a>
+</section>
+
+<footer>
+  <div class="logo"><span class="dot"></span>NULLPOINT<span style="color:var(--text-faint);font-weight:400;">.acdmy</span></div>
+  <p>© 2026 — Faqat etik va qonuniy ta'lim maqsadlarida foydalaning.</p>
+</footer>
+
+<script>
+  document.addEventListener('mousemove', (e)=>{
+    const el = document.getElementById('scanGlow');
+    el.style.setProperty('--mx', e.clientX + 'px');
+    el.style.setProperty('--my', e.clientY + 'px');
+  });
+
+  const revealEls = document.querySelectorAll('.reveal');
+  try{
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.1});
+    revealEls.forEach(el=>io.observe(el));
+  }catch(e){
+    revealEls.forEach(el=>el.classList.add('in'));
+  }
+  // safety net: if anything above fails or a browser doesn't fire the observer
+  // in time, force all content visible so it's never stuck hidden.
+  setTimeout(()=>{ revealEls.forEach(el=>el.classList.add('in')); }, 1500);
+
+  const termLines = [
+    {p:'~$', t:'nmap -sV target.lab', cls:'prompt'},
+    {o:'Ochiq portlar topildi: 22/tcp, 80/tcp, 3306/tcp', cls:'out'},
+    {p:'~$', t:'sqlmap -u "http://target.lab/login" --batch', cls:'prompt'},
+    {o:'"user" parametri SQL Injectionga qarshi himoyasiz', cls:'warn'},
+    {p:'~$', t:'cat /flag/level_02.txt', cls:'prompt'},
+    {o:'FLAG{sql1_1nj3ct10n_m4st3r3d}', cls:'ok'},
+  ];
+
+  const termBody = document.getElementById('termBody');
+  let li = 0, ci = 0;
+
+  function typeLine(){
+    if(li >= termLines.length){
+      setTimeout(()=>{ termBody.innerHTML=''; li=0; ci=0; typeLine(); }, 2600);
+      return;
+    }
+    const item = termLines[li];
+    const isPrompt = !!item.p;
+    const text = isPrompt ? item.t : item.o;
+
+    if(ci === 0){
+      const lineDiv = document.createElement('div');
+      lineDiv.className = 'line';
+      if(isPrompt){
+        lineDiv.innerHTML = '<span class="prompt">'+item.p+'</span> <span class="typed"></span>';
+      } else {
+        lineDiv.innerHTML = '<span class="'+item.cls+' typed"></span>';
+      }
+      termBody.appendChild(lineDiv);
+    }
+
+    const lineDiv = termBody.lastChild;
+    const typed = lineDiv.querySelector('.typed');
+
+    if(ci < text.length){
+      typed.textContent = text.slice(0, ci+1);
+      ci++;
+      setTimeout(typeLine, isPrompt ? 32 : 14);
+    } else {
+      li++; ci=0;
+      setTimeout(typeLine, isPrompt ? 260 : 500);
+    }
+  }
+  typeLine();
+</script>
+
+</body>
+</html>
